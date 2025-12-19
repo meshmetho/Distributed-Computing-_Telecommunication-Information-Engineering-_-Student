@@ -1,0 +1,2 @@
+{"txn_id": "T1", "decision": "ABORT"}
+{"txn_id": "T2", "decision": "ABORT"}

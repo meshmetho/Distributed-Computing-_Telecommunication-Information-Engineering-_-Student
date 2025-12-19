@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+service TransactionService {
+  rpc Prepare (PrepareRequest) returns (VoteResponse);
+  rpc Commit (DecisionRequest) returns (AckResponse);
+  rpc Abort (DecisionRequest) returns (AckResponse);
+}
+
+service CoordinatorService {
+  rpc InitiateTransaction (PrepareRequest) returns (AckResponse);
+}
+
+message DataItem {
+  string key = 1;
+  string value = 2;
+  int32 version = 3;
+}
+
+message PrepareRequest {
+  string txn_id = 1;
+  repeated DataItem read_set = 2;
+  repeated DataItem write_set = 3;
+}
+
+message VoteResponse {
+  bool is_ready = 1;
+}
+
+message DecisionRequest {
+  string txn_id = 1;
+}
+
+message AckResponse {
+  bool success = 1;
+}
